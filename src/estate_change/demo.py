@@ -1,11 +1,13 @@
 """Six change classes and preserved revision history, computed by the original engine."""
 
 from copy import deepcopy
+from tempfile import TemporaryDirectory
 
 from estate_impact import db
 
 from . import service
 from .evidence import load
+from .synthetic import generate
 
 
 def proposals(snapshot):
@@ -121,9 +123,14 @@ def proposals(snapshot):
     )
 
 
-def execute(root):
+def execute(root, *, evidence_dir=None):
     service.migrate(root)
-    prepared, snapshot, catalog = load(root / "fixtures/change-assurance")
+    # Compose uses disposable storage. Native runs retain the exact input files.
+    if evidence_dir is None:
+        with TemporaryDirectory() as scratch:
+            prepared, snapshot, catalog = load(generate(scratch))
+    else:
+        prepared, snapshot, catalog = load(generate(evidence_dir))
     service.publish(prepared, snapshot, catalog)
     for pid, versions in proposals(snapshot).items():
         for i, proposal in enumerate(versions):

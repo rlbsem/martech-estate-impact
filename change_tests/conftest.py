@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 import os
 from pathlib import Path
 import uuid
@@ -7,14 +8,28 @@ from psycopg import sql
 import pytest
 
 from estate_impact import db
+from estate_impact.contracts import timestamp
+from estate_change.synthetic import generate, stamp
 from estate_change import service
 from estate_change.evidence import load
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(scope="session")
+def collection(tmp_path_factory, request):
+    parent = tmp_path_factory.mktemp("collections")
+    if hasattr(request, "param"):
+        return generate(parent, collected_at=datetime.now(UTC) - request.param)
+    return generate(parent)
+
+
+def later(estate, days=1):
+    return stamp(timestamp(estate[2]["as_of"]) + timedelta(days=days))
+
+
 @pytest.fixture
-def estate():
+def estate(collection, request):
     original = os.environ["ESTATE_DATABASE_URL"]
     schema = "change_test_" + uuid.uuid4().hex
     with psycopg.connect(original) as c:
@@ -24,7 +39,7 @@ def estate():
     )
     try:
         service.migrate(ROOT)
-        prepared, snapshot, catalog = load(ROOT / "fixtures/change-assurance")
+        prepared, snapshot, catalog = load(getattr(request, "param", collection))
         service.publish(prepared, snapshot, catalog)
         yield prepared, snapshot, catalog, schema
     finally:

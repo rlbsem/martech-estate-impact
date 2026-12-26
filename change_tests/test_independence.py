@@ -12,7 +12,7 @@ from estate_impact.requirements import evaluate
 from estate_change import service
 from estate_change.demo import proposals
 from estate_change.evidence import load
-from conftest import ROOT
+from conftest import ROOT, later
 
 spec = importlib.util.spec_from_file_location("change_oracle", ROOT / "scripts/change_oracle.py")
 oracle = importlib.util.module_from_spec(spec)
@@ -33,7 +33,7 @@ def test_typed_scoped_proposals_against_independent_recursive_oracle(estate):
 
 
 @pytest.mark.parametrize("boundary", ["proposal", "snapshot"])
-def test_actual_process_death_before_commit_recovers(estate, tmp_path, boundary):
+def test_actual_process_death_before_commit_recovers(estate, tmp_path, boundary, collection):
     p = proposals(estate[1])["reassignment"][0]
     file = tmp_path / "proposal.json"
     file.write_text(json.dumps(p))
@@ -46,8 +46,8 @@ def test_actual_process_death_before_commit_recovers(estate, tmp_path, boundary)
         code = (
             "from pathlib import Path;from estate_change.evidence import load;"
             "from estate_change.service import publish;"
-            f"publish(*load(Path({str(ROOT / 'fixtures/change-assurance')!r}),"
-            f"'2026-10-28T00:00:00Z'),expected={estate[1]['id']!r},fail='process')"
+            f"publish(*load(Path({str(collection)!r}),"
+            f"{later(estate)!r}),expected={estate[1]['id']!r},fail='process')"
         )
     result = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, timeout=30)
     assert result.returncode == 77
@@ -60,7 +60,7 @@ def test_actual_process_death_before_commit_recovers(estate, tmp_path, boundary)
         assert service.submit("killed", 0, p)[0] == 1
     else:
         assert service.publish(
-            *load(ROOT / "fixtures/change-assurance", "2026-10-28T00:00:00Z"),
+            *load(collection, later(estate)),
             expected=estate[1]["id"],
         )
 

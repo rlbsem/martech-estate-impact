@@ -38,7 +38,7 @@ def main():
                     check=True,
                 )
             return
-        execute(ROOT)
+        execute(ROOT, evidence_dir=runtime.path)
         reviewer = runtime.identity("group_reviewer", ["atlas", "boreal", "cinder", "parent"])
         admin = os.environ["ESTATE_DATABASE_URL"]
         os.environ["ESTATE_DATABASE_URL"] = reviewer
