@@ -1,0 +1,51 @@
+{
+  "base_sha256": "4122e947180db5d7b30211c76fdccd07018ff10cf10da08709fbfc8a5e95bb74",
+  "excluded_self": "docs/evidence/change-assurance/synthetic-v2-package.json",
+  "files": {
+    "change_tests/conftest.py": {
+      "bytes": 2834,
+      "sha256": "facdb7da9539c8bde5d37c79de3fcbd457efbfaed19734aaa8c7a9118768816f"
+    },
+    "change_tests/test_change.py": {
+      "bytes": 11204,
+      "sha256": "953b4d4c8235e458a582d87a189c6b6af2d4bfb5eb129b5f1782cdcaca845a10"
+    },
+    "change_tests/test_collections.py": {
+      "bytes": 3607,
+      "sha256": "13bc73d9dce95057c785f2ffdcc7888953524d908b8eb2a90faab2f33ad97b2a"
+    },
+    "change_tests/test_independence.py": {
+      "bytes": 4605,
+      "sha256": "c84256cffc8115e9325c5ab9be78922fe42402e390f0a7b3360d9bf74001009f"
+    },
+    "scripts/change_repository.py": {
+      "bytes": 5809,
+      "sha256": "3f19bc7d2c312a71eb9775cd819521f0ef8094150706b845cf157134551c557e"
+    },
+    "scripts/check_change.py": {
+      "bytes": 1991,
+      "sha256": "481b3778a5ca076e84d4bd7b34339430da446ee6de4d39c228ab187277ecd411"
+    },
+    "scripts/local_change.py": {
+      "bytes": 2429,
+      "sha256": "4294d0b1ff313dc36b80fc5d5d56d34995aa75916981f355631e4c210ab21c32"
+    },
+    "scripts/make_change_fixture.py": {
+      "bytes": 419,
+      "sha256": "a178e8c00060dd2123c61681e845a18d8eb006ea8835b660b7f17988676b7c3c"
+    },
+    "scripts/verify_change.py": {
+      "bytes": 9742,
+      "sha256": "a9aeb23ea302c7d683c012c72ba8f1a9ea51c18dde2a20f622dc41b35b1d3523"
+    },
+    "src/estate_change/demo.py": {
+      "bytes": 5593,
+      "sha256": "861ae4cf4d9fab88cb9c607ae422cd31d1a8689e7307d3235e319351045e3bc3"
+    },
+    "src/estate_change/synthetic.py": {
+      "bytes": 7968,
+      "sha256": "cbe62e9edc2efb6bf437a5426e399c38c0dc7243c7307dc57ada013694ccdf66"
+    }
+  },
+  "format": "change-package-delta/v1"
+}

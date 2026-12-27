@@ -20,7 +20,15 @@ EXCLUDED = {
     ".ruff_cache",
     ".pytest_cache",
 }
-MANIFEST = ROOT / "docs/evidence/change-assurance/package-manifest.json"
+ARCHIVE = ROOT / "docs/evidence/change-assurance/package-manifest.json"
+ARCHIVE_SHA256 = "4122e947180db5d7b30211c76fdccd07018ff10cf10da08709fbfc8a5e95bb74"
+MANIFEST = ARCHIVE.with_name("synthetic-v2-package.json")
+
+
+def archived_files():
+    data = ARCHIVE.read_bytes()
+    assert sha(data) == ARCHIVE_SHA256, "historical package manifest changed"
+    return json.loads(data)["files"]
 
 
 def sha(data):
@@ -127,22 +135,28 @@ def inventory(check=False):
     entries = {
         p.relative_to(ROOT).as_posix(): {"sha256": sha(p.read_bytes()), "bytes": p.stat().st_size}
         for p in files()
-        if p != MANIFEST
+        if p not in {MANIFEST, ARCHIVE}
     }
+    # Keep the original inventory and execution records intact. Pin only the
+    # difference for the new generator, its callers, checks and regression tests.
+    original = archived_files()
+    assert original.keys() <= entries.keys(), "missing historical package file"
+    changes = {k: v for k, v in entries.items() if original.get(k) != v}
+    assert all(
+        k.startswith(("scripts/", "change_tests/", "src/estate_change/")) and k.endswith(".py")
+        for k in changes
+    ), "non-Python package drift"
+    manifest = dict(
+        format="change-package-delta/v1",
+        base_sha256=ARCHIVE_SHA256,
+        excluded_self=MANIFEST.relative_to(ROOT).as_posix(),
+        files=changes,
+    )
     if check:
-        assert json.loads(MANIFEST.read_bytes())["files"] == entries, (
-            "current package inventory mismatch"
-        )
+        assert json.loads(MANIFEST.read_bytes()) == manifest, "current package inventory mismatch"
     else:
-        save(
-            MANIFEST,
-            dict(
-                format="change-package/v1",
-                excluded_self=MANIFEST.relative_to(ROOT).as_posix(),
-                files=entries,
-            ),
-        )
-    return len(entries)
+        save(MANIFEST, manifest)
+    return len(entries) + 1
 
 
 if __name__ == "__main__":

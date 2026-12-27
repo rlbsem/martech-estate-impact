@@ -93,7 +93,7 @@ def main():
         assert original_demo(ROOT, work / "original-repeat") == original
         for file in (out / "original-demo").iterdir():
             assert file.read_bytes() == (work / "original-repeat" / file.name).read_bytes()
-        execute(ROOT)
+        execute(ROOT, evidence_dir=out)
         admin = os.environ["ESTATE_DATABASE_URL"]
         reviewer = runtime.identity("group_reviewer", ["atlas", "boreal", "cinder", "parent"])
         os.environ["ESTATE_DATABASE_URL"] = reviewer

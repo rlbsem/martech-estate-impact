@@ -7,12 +7,12 @@ from psycopg.types.json import Jsonb
 import pytest
 
 from estate_impact import db
-from estate_impact.contracts import digest
+from estate_impact.contracts import digest, timestamp
 from estate_impact.requirements import evaluate as engine
 from estate_change import service
 from estate_change.demo import proposals
 from estate_change.evidence import load, prepare, read
-from conftest import ROOT
+from conftest import ROOT, later
 
 
 def selected(estate, name="reassignment", index=0):
@@ -28,7 +28,8 @@ def test_scoped_identities_and_real_provenance(estate):
         assert c.execute(
             "SELECT count(*) FROM evidence_trace WHERE snapshot_id=%s", (s["id"],)
         ).fetchone()[0] == len(s["assertions"])
-    assert all(a["revision"] == 1 and a["checksum"] for a in s["artifacts"])
+    revision = int(timestamp(s["as_of"]).timestamp())
+    assert revision > 1 and all(a["revision"] == revision and a["checksum"] for a in s["artifacts"])
 
 
 @pytest.mark.parametrize(
@@ -140,15 +141,15 @@ def test_interrupted_revision_recovery_exact_retry(estate):
     assert service.submit("interrupted", 0, p)[0] == 1
 
 
-def test_snapshot_publication_rollback_and_recovery(estate):
-    prepared, snapshot, catalog = load(ROOT / "fixtures/change-assurance", "2026-10-28T00:00:00Z")
+def test_snapshot_publication_rollback_and_recovery(collection, estate):
+    prepared, snapshot, catalog = load(collection, later(estate))
     with pytest.raises(RuntimeError, match="interruption"):
         service.publish(prepared, snapshot, catalog, expected=estate[1]["id"], fail=True)
     assert service.view()["snapshot"]["id"] == estate[1]["id"]
     assert service.publish(prepared, snapshot, catalog, expected=estate[1]["id"])
     assert not service.publish(prepared, snapshot, catalog)
     with pytest.raises(ValueError, match="conflict"):
-        service.publish(*load(ROOT / "fixtures/change-assurance", "2026-10-29T00:00:00Z"))
+        service.publish(*load(collection, later(estate, 2)))
 
 
 def decision(dsn, pid, rev=1, value="ACCEPT"):
@@ -183,13 +184,11 @@ def test_critical_gates_block_accept_but_allow_rejection(identity, estate):
     assert decision(principal, "blocked", value="REJECT") > 0
 
 
-def test_new_evidence_invalidates_decision(identity, estate):
+def test_new_evidence_invalidates_decision(collection, identity, estate):
     service.submit("review", 0, selected(estate))
     principal = identity(["boreal"])
     decision(principal, "review")
-    service.publish(
-        *load(ROOT / "fixtures/change-assurance", "2026-10-28T00:00:00Z"), expected=estate[1]["id"]
-    )
+    service.publish(*load(collection, later(estate)), expected=estate[1]["id"])
     assert service.view()["versions"][0]["state"] == "STALE"
     with pytest.raises(psycopg.Error, match="stale"):
         decision(identity(["boreal"]), "review")
@@ -260,7 +259,7 @@ def test_source_scope_and_authority_rejected(estate):
 
 def test_database_snapshot_corruption_is_rejected(estate):
     s = deepcopy(estate[1])
-    s["as_of"] = "2026-10-29T00:00:00Z"
+    s["as_of"] = later(estate, 2)
     with pytest.raises(ValueError, match="hash mismatch"):
         service.publish(estate[0], s, estate[2])
 
