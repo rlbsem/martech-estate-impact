@@ -3,101 +3,115 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Enterprise Change Assurance | Northstar</title>
+    <meta name="theme-color" content="#162231" />
+    <title>Enterprise Change Assurance — Northstar Architecture Console</title>
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to investigation</a>
-    <aside>
-      <a class="brand" href="/"
-        >N<span>NORTHSTAR<br /><small>TECHNOLOGY ASSURANCE</small></span></a
-      >
-      <p class="rail-label">WORKSPACE</p>
-      <nav aria-label="Console">
-        <button data-tab="estate" aria-pressed="true">
-          01 &nbsp; Estate impact</button
-        ><button data-tab="changes" aria-pressed="false">
-          02 &nbsp; Change reviews</button
-        ><button data-tab="evidence" aria-pressed="false">
-          03 &nbsp; Evidence ledger
-        </button>
-      </nav>
-      <div class="rail-bottom">
-        <span class="dot"></span> PostgreSQL-backed<br /><small
-          >Read-only review console<br />Synthetic portfolio environment</small
-        >
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Northstar Enterprise Change Assurance">
+          <span class="brand-mark" aria-hidden="true">NS</span>
+          <span class="brand-text"
+            >NORTHSTAR GROUP<small>CHANGE ASSURANCE CONSOLE</small></span
+          >
+        </a>
+        <nav class="topbar-nav" aria-label="Console">
+          <button type="button" data-tab="estate" aria-pressed="true">
+            <span class="nav-idx" aria-hidden="true">01</span>Estate impact
+          </button>
+          <button type="button" data-tab="changes" aria-pressed="false">
+            <span class="nav-idx" aria-hidden="true">02</span>Change reviews
+          </button>
+          <button type="button" data-tab="evidence" aria-pressed="false">
+            <span class="nav-idx" aria-hidden="true">03</span>Evidence ledger
+          </button>
+        </nav>
+        <div class="topbar-meta">
+          <span class="env-label">POSTGRESQL · READ-ONLY</span>
+        </div>
       </div>
-    </aside>
-    <main id="main">
-      <header>
-        <span class="eyebrow">NORTHSTAR GROUP / ARCHITECTURE OPERATIONS</span
-        ><span class="pill">READ-ONLY · LOCAL</span>
-      </header>
-      <section class="intro">
-        <div>
-          <p class="eyebrow">ENTERPRISE TECHNOLOGY ESTATE</p>
-          <h1>Change with evidence.</h1>
-          <p class="lead">
-            See what a platform retirement would interrupt, where the evidence
-            is incomplete, and what must be resolved before review.
-          </p>
-        </div>
-        <div class="stamp">04<span>COMPANY SCOPES</span></div>
-      </section>
-      <p class="notice">
-        All companies, source records and modeled consequences are synthetic. A
-        supported requirement is a declared-architecture result, not operational
-        acceptance or permission to retire technology.
-      </p>
-      <p id="status" role="status">Loading persisted estate…</p>
-      <section id="estate" class="tab" aria-label="Estate impact">
-        <div class="metrics" id="metrics"></div>
-        <div class="toolbar">
-          <div>
-            <h2>Retirement impact explorer</h2>
-            <p>Select a platform to inspect its persisted counterfactual.</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="console-head" aria-label="Snapshot status and estate inventory">
+        <div class="head-primary">
+          <div class="title-row">
+            <h1>Enterprise Estate Change Assurance</h1>
+            <span class="scope-chip">4 Company Scopes · Synthetic</span>
           </div>
-          <label>Platform<select id="system"></select></label>
+          <div class="status-bar" id="status-wrap" data-state="loading">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p id="status" role="status">Loading persisted estate…</p>
+          </div>
         </div>
-        <div id="impact-summary" class="summary"></div>
+        <p class="boundary-note">
+          <strong>Declared-architecture scope:</strong> All companies, records and modeled consequences are synthetic. A supported requirement is a declared-architecture result, not operational acceptance or permission to retire technology.
+        </p>
+      </section>
+
+      <section id="estate" class="tab" aria-label="Estate impact">
+        <div class="metrics" id="metrics" role="group" aria-label="Persisted estate counts"></div>
+
+        <div class="explorer-frame">
+          <div class="toolbar">
+            <div>
+              <h2>Retirement impact explorer</h2>
+              <p>Select an active platform to inspect its persisted counterfactual across business requirements.</p>
+            </div>
+            <label for="system">Platform<select id="system"></select></label>
+          </div>
+          <div id="impact-summary" class="summary" role="group" aria-label="Counterfactual requirement counts"></div>
+        </div>
+
+        <div class="graph-workspace">
+          <div class="panel graph-panel">
+            <div class="panel-head">
+              <div>
+                <p class="kicker">TYPED DEPENDENCY GRAPH</p>
+                <h2>Business requirement lineage</h2>
+              </div>
+              <label for="requirement">Requirement<select id="requirement"></select></label>
+            </div>
+            <p class="hint">
+              Select a node to inspect its source claims. Lines represent declared requirement inputs, not network connectivity.
+            </p>
+            <div class="graph-scroll" tabindex="0" role="region" aria-label="Requirement dependency diagram">
+              <div
+                id="graph"
+                class="graph-canvas"
+                role="group"
+                aria-label="Interactive requirement dependency graph"
+              ></div>
+            </div>
+          </div>
+          <aside class="panel inspector-panel" aria-label="Selected node provenance">
+            <p class="kicker">NODE PROVENANCE INSPECTOR</p>
+            <h3>Selected architecture claim</h3>
+            <div id="node-detail" class="node-detail" role="status">
+              Select a graph node to inspect its provenance.
+            </div>
+          </aside>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">TYPED DEPENDENCY GRAPH</p>
-              <h2>Business requirement lineage</h2>
+              <h2>Before / after assessment</h2>
+              <p class="hint">Three-state evaluation (SUPPORTED, UNSUPPORTED, UNKNOWN) derived from immutable assertions.</p>
             </div>
-            <label>Requirement<select id="requirement"></select></label>
+            <span class="semantics-note">THREE-STATE SEMANTICS</span>
           </div>
-          <p class="hint">
-            Select a node for its source claims. Lines represent declared
-            requirement inputs, not network connectivity.
-          </p>
-          <div class="graph-scroll">
-            <div
-              id="graph"
-              class="graph-canvas"
-              role="group"
-              aria-label="Interactive requirement dependency graph"
-            ></div>
-          </div>
-          <div id="node-detail" class="node-detail" role="status">
-            Select a graph node to inspect its provenance.
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Before / after assessment</h2>
-            <span class="pill">THREE-STATE SEMANTICS</span>
-          </div>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Before and after requirement assessment">
             <table>
               <thead>
                 <tr>
-                  <th>Business requirement</th>
-                  <th>Before</th>
-                  <th>After</th>
-                  <th>Explanation</th>
+                  <th scope="col">Business requirement</th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                  <th scope="col">Explanation &amp; witness</th>
                 </tr>
               </thead>
               <tbody id="requirements"></tbody>
@@ -105,48 +119,48 @@
           </div>
         </div>
       </section>
+
       <section id="changes" class="tab" aria-label="Change reviews" hidden>
-        <div class="toolbar">
-          <div>
-            <h2>Governed change desk</h2>
-            <p>
-              Immutable revisions. Scoped review authority. Evidence-bound
-              decisions.
-            </p>
+        <div class="panel toolbar-panel">
+          <div class="toolbar">
+            <div>
+              <h2>Governed change desk</h2>
+              <p>Immutable proposal revisions, scoped review authority, and evidence-bound decisions.</p>
+            </div>
+            <label for="proposal">Proposal revision<select id="proposal"></select></label>
           </div>
-          <label>Proposal revision<select id="proposal"></select></label>
         </div>
         <div id="review"></div>
       </section>
+
       <section id="evidence" class="tab" aria-label="Evidence ledger" hidden>
-        <div class="toolbar">
-          <div>
-            <h2>Evidence, with its limits.</h2>
-            <p>
-              Collection scope, revision and authority stay attached to every
-              claim.
-            </p>
+        <div class="panel toolbar-panel">
+          <div class="toolbar">
+            <div>
+              <h2>Evidence ledger &amp; collection limits</h2>
+              <p>Collection scope, revision, and source authority stay attached to every architecture claim.</p>
+            </div>
+            <button type="button" id="download" class="primary">Download published record</button>
           </div>
-          <button id="download" class="primary">
-            Download published record
-          </button>
         </div>
         <div id="sources"></div>
         <div class="panel">
-          <h2>Unresolved claims</h2>
+          <div class="panel-head">
+            <div>
+              <h2>Unresolved claims &amp; coverage exclusions</h2>
+              <p class="hint">Fact groups lacking authoritative resolution and declared seasonal coverage windows.</p>
+            </div>
+          </div>
           <div id="conflicts"></div>
         </div>
       </section>
-      <footer>
-        <span
-          >Built by
-          <a href="https://github.com/rlbsem" rel="noreferrer"
-            >Richard Butts</a
-          ></span
-        ><span
-          >No external changes · No vendor connection · No LLM inference</span
-        >
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://github.com/rlbsem" rel="noreferrer">Richard Butts</a> · Northstar Change Assurance</span>
+        <span>PostgreSQL-backed read-only console · No external changes · No vendor connection · No LLM inference</span>
+      </div>
+    </footer>
   </body>
 </html>

@@ -3,7 +3,9 @@
 import json
 
 from change_repository import (
+    REDESIGN_DIR,
     ROOT,
+    WEB_REDESIGN_FILES,
     archived_files,
     inventory,
     links,
@@ -12,6 +14,25 @@ from change_repository import (
     sha,
     source_hashes,
 )
+
+
+def verify_redesign_provenance(recorded):
+    provenance = json.loads((REDESIGN_DIR / "provenance.json").read_bytes())
+    assert provenance["format"] == "console-redesign-presentation/v1"
+    assert set(provenance["baseline_web_sha256"]) == WEB_REDESIGN_FILES
+    assert set(provenance["current_web_sha256"]) == WEB_REDESIGN_FILES
+    for name in WEB_REDESIGN_FILES:
+        assert provenance["baseline_web_sha256"][name] == recorded[name], (
+            "historical web baseline mismatch: " + name
+        )
+        assert sha((ROOT / name).read_bytes()) == provenance["current_web_sha256"][name], (
+            "current web redesign mismatch: " + name
+        )
+    for image_name, meta in provenance["captures"].items():
+        target = (REDESIGN_DIR / image_name).resolve()
+        assert target.is_relative_to(REDESIGN_DIR.resolve())
+        assert sha(target.read_bytes()) == meta["sha256"], "preview mismatch: " + image_name
+    return provenance
 
 
 def main():
@@ -37,6 +58,7 @@ def main():
     assert not any(
         s[k] for s in verification["suites"].values() for k in ["failures", "errors", "skipped"]
     )
+    provenance = verify_redesign_provenance(recorded)
     print(
         json.dumps(
             dict(
@@ -46,6 +68,7 @@ def main():
                 public_files_scanned=scan(),
                 package_files=inventory(check=True),
                 screenshots=len(browser["screenshots"]),
+                redesign_previews=len(provenance["captures"]),
             )
         )
     )
