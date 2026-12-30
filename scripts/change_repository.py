@@ -161,6 +161,7 @@ def inventory(check=False):
         k in WEB_REDESIGN_FILES
         or k in REDESIGN_CHECKERS
         or k == "README.md"
+        or k == "docs/evidence/change-assurance/README.md"
         or k.startswith("docs/evidence/console-redesign/")
         for k in changes
     ), "unauthorized package drift outside console redesign scope"
