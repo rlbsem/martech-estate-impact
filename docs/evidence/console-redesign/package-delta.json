@@ -1,0 +1,76 @@
+{
+  "archive_sha256": "4122e947180db5d7b30211c76fdccd07018ff10cf10da08709fbfc8a5e95bb74",
+  "base_sha256": "97dbc5304eedf80c3424f3b45e2d95d85a9aa236964ba8fd5a090da1f7809ded",
+  "excluded_self": "docs/evidence/console-redesign/package-delta.json",
+  "files": {
+    "README.md": {
+      "bytes": 17193,
+      "sha256": "87367ce51cef3662e7fd515f898536971cfa0560aab92ce36d4ee61b7224e1f4"
+    },
+    "docs/evidence/console-redesign/README.md": {
+      "bytes": 1940,
+      "sha256": "4ee8619322069846f964dbf1d241f00ee18f5ff2b977cf389abb4dec9ee0573e"
+    },
+    "docs/evidence/console-redesign/after-changes-1440.png": {
+      "bytes": 116178,
+      "sha256": "08ac8cfd222606d76a2e05b835081819c4c6bedf4b626e38a7c529f6550356ad"
+    },
+    "docs/evidence/console-redesign/after-changes-accepted-1440.png": {
+      "bytes": 107777,
+      "sha256": "9ce999780f749e367424c56b3d4bed7980cab0fb5f2f61d581fc2cccf7ef6831"
+    },
+    "docs/evidence/console-redesign/after-estate-1440.png": {
+      "bytes": 118986,
+      "sha256": "7ee79b4c00a591249ef9dcf84ecd33a8f12f2a24ba3bc79626a1308284c6877b"
+    },
+    "docs/evidence/console-redesign/after-evidence-1440.png": {
+      "bytes": 103024,
+      "sha256": "9e9659d9cdb9340a934777713e26e35afbb49a0e594db01dd1782b20cc11b1fd"
+    },
+    "docs/evidence/console-redesign/after-mobile-estate-320.png": {
+      "bytes": 45762,
+      "sha256": "4e85548cfe67a7b31b776a7efc60a6021382d03376f159a55e057bfd9d648e6e"
+    },
+    "docs/evidence/console-redesign/after-mobile-estate-390.png": {
+      "bytes": 47631,
+      "sha256": "6650ed21cb2281ee26159c932249cc877b9b11d2233cbbf9c80036c89dfaf85d"
+    },
+    "docs/evidence/console-redesign/before-changes-1440.png": {
+      "bytes": 88338,
+      "sha256": "4c8021cf316cda519090835d4e4251acd340b01f448d022e9d7af2581afaa6cb"
+    },
+    "docs/evidence/console-redesign/before-estate-1440.png": {
+      "bytes": 88119,
+      "sha256": "49afdcd1a55cb70d158039c9c5a3543b85b82c7afb031fd64f28f588d274eb3b"
+    },
+    "docs/evidence/console-redesign/before-evidence-1440.png": {
+      "bytes": 71257,
+      "sha256": "430d17d91129213985541e1aa6a91d6f0179f1587c40ee006722ce159c825e87"
+    },
+    "docs/evidence/console-redesign/provenance.json": {
+      "bytes": 3597,
+      "sha256": "adaa2c6ceb346a79beac396002d2a8ae14233794f5057d993360629672e7029f"
+    },
+    "scripts/change_repository.py": {
+      "bytes": 6530,
+      "sha256": "72911baf01d1b21cba0043bc702228f331c5a56bd0eff12f79d4ce438edac148"
+    },
+    "scripts/check_change.py": {
+      "bytes": 3108,
+      "sha256": "45534c1169f3e810d27d4c10aacb1995320c3e0e89179cd7ac38cda55d194424"
+    },
+    "src/estate_change/web/app.js": {
+      "bytes": 13899,
+      "sha256": "7343069eacc1c94c8b8267b415dd19255e4d3ea0676f8cec3451015976119301"
+    },
+    "src/estate_change/web/index.html": {
+      "bytes": 7066,
+      "sha256": "b788b83f6a2eb46e53daf2a440366b8e5bdaa246e4f817b8575304eb10762092"
+    },
+    "src/estate_change/web/style.css": {
+      "bytes": 16357,
+      "sha256": "952cf4edd490e35b24815e97682e6411c4bc198f065ffd729b2b551b5df8ffef"
+    }
+  },
+  "format": "change-package-redesign-delta/v1"
+}

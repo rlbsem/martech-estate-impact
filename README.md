@@ -14,7 +14,9 @@ The estate, source evidence and results are synthetic.
 
 The additive console extends this engine into a governed, multi-company change review: **four company scopes, six change classes, immutable proposal revisions and authenticated PostgreSQL review decisions**. Select a platform, trace its business requirements, compare replacement revisions and inspect the evidence that keeps a proposed change blocked.
 
-![Actual local change-assurance console](docs/evidence/change-assurance/run-03/browser/estate-desktop.png)
+![Modernized Enterprise Change Assurance Console — Architectural Blueprint](docs/evidence/console-redesign/after-estate-1440.png)
+
+*Fresh presentation capture of the modernized change-assurance console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [run-03 desktop screenshot](docs/evidence/change-assurance/run-03/browser/estate-desktop.png).*
 
 The new synthetic Northstar group is separate from the original 24-system Marketing fixture below. Its Atlas, Boreal and Cinder CRM identities remain distinct; the parent integration fabric is explicitly shared. Repairing a replacement interface can restore modeled support while unresolved ownership and seasonal coverage still prevent acceptance.
 

@@ -1,0 +1,100 @@
+{
+  "format": "console-redesign-presentation/v1",
+  "classification": "Presentation preview assets \u2014 distinct from preserved historical acceptance evidence",
+  "captured_at": "2026-12-29T05:28:39.312191+00:00",
+  "browser": "Chromium 140.0.7339.16",
+  "baseline_commit": "99114f5b5ddaaa32e1c40c338002feabef3cace6",
+  "baseline_web_sha256": {
+    "src/estate_change/web/index.html": "1006745173604b231045f96e8790591c1db802a9fee1dc9c2ea93453264c7e5f",
+    "src/estate_change/web/style.css": "9b90e18ba8e4a762311d65729b1ebd2685a1ab9754879f50a4b0a03881e57125",
+    "src/estate_change/web/app.js": "6fae075f10da34c707207a0162553a5ddaa2cc39fc70475af137c7675baabe7c"
+  },
+  "current_web_sha256": {
+    "src/estate_change/web/index.html": "b788b83f6a2eb46e53daf2a440366b8e5bdaa246e4f817b8575304eb10762092",
+    "src/estate_change/web/style.css": "952cf4edd490e35b24815e97682e6411c4bc198f065ffd729b2b551b5df8ffef",
+    "src/estate_change/web/app.js": "7343069eacc1c94c8b8267b415dd19255e4d3ea0676f8cec3451015976119301"
+  },
+  "synthetic": true,
+  "historical_acceptance_preserved_byte_for_byte": [
+    "docs/evidence/change-assurance/run-01",
+    "docs/evidence/change-assurance/run-02",
+    "docs/evidence/change-assurance/run-03",
+    "docs/evidence/change-assurance/package-manifest.json",
+    "docs/evidence/change-assurance/preserved-original.json",
+    "docs/evidence/change-assurance/synthetic-v2-package.json"
+  ],
+  "captures": {
+    "before-estate-1440.png": {
+      "variant": "before",
+      "tab": "estate",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "49afdcd1a55cb70d158039c9c5a3543b85b82c7afb031fd64f28f588d274eb3b",
+      "bytes": 88119
+    },
+    "before-changes-1440.png": {
+      "variant": "before",
+      "tab": "changes",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "4c8021cf316cda519090835d4e4251acd340b01f448d022e9d7af2581afaa6cb",
+      "bytes": 88338
+    },
+    "before-evidence-1440.png": {
+      "variant": "before",
+      "tab": "evidence",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "430d17d91129213985541e1aa6a91d6f0179f1587c40ee006722ce159c825e87",
+      "bytes": 71257
+    },
+    "after-estate-1440.png": {
+      "variant": "after",
+      "tab": "estate",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "7ee79b4c00a591249ef9dcf84ecd33a8f12f2a24ba3bc79626a1308284c6877b",
+      "bytes": 118986
+    },
+    "after-changes-1440.png": {
+      "variant": "after",
+      "tab": "changes",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "08ac8cfd222606d76a2e05b835081819c4c6bedf4b626e38a7c529f6550356ad",
+      "bytes": 116178
+    },
+    "after-evidence-1440.png": {
+      "variant": "after",
+      "tab": "evidence",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "9e9659d9cdb9340a934777713e26e35afbb49a0e594db01dd1782b20cc11b1fd",
+      "bytes": 103024
+    },
+    "after-changes-accepted-1440.png": {
+      "variant": "after",
+      "tab": "changes",
+      "width": 1440,
+      "height": 1250,
+      "sha256": "9ce999780f749e367424c56b3d4bed7980cab0fb5f2f61d581fc2cccf7ef6831",
+      "bytes": 107777
+    },
+    "after-mobile-estate-390.png": {
+      "variant": "after",
+      "tab": "estate",
+      "width": 390,
+      "height": 1000,
+      "sha256": "6650ed21cb2281ee26159c932249cc877b9b11d2233cbbf9c80036c89dfaf85d",
+      "bytes": 47631
+    },
+    "after-mobile-estate-320.png": {
+      "variant": "after",
+      "tab": "estate",
+      "width": 320,
+      "height": 1000,
+      "sha256": "4e85548cfe67a7b31b776a7efc60a6021382d03376f159a55e057bfd9d648e6e",
+      "bytes": 45762
+    }
+  }
+}

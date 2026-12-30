@@ -23,6 +23,17 @@ EXCLUDED = {
 ARCHIVE = ROOT / "docs/evidence/change-assurance/package-manifest.json"
 ARCHIVE_SHA256 = "4122e947180db5d7b30211c76fdccd07018ff10cf10da08709fbfc8a5e95bb74"
 MANIFEST = ARCHIVE.with_name("synthetic-v2-package.json")
+REDESIGN_DIR = ROOT / "docs/evidence/console-redesign"
+REDESIGN_MANIFEST = REDESIGN_DIR / "package-delta.json"
+WEB_REDESIGN_FILES = {
+    "src/estate_change/web/index.html",
+    "src/estate_change/web/style.css",
+    "src/estate_change/web/app.js",
+}
+REDESIGN_CHECKERS = {
+    "scripts/change_repository.py",
+    "scripts/check_change.py",
+}
 
 
 def archived_files():
@@ -135,28 +146,38 @@ def inventory(check=False):
     entries = {
         p.relative_to(ROOT).as_posix(): {"sha256": sha(p.read_bytes()), "bytes": p.stat().st_size}
         for p in files()
-        if p not in {MANIFEST, ARCHIVE}
+        if p not in {MANIFEST, ARCHIVE, REDESIGN_MANIFEST}
     }
-    # Keep the original inventory and execution records intact. Pin only the
-    # difference for the new generator, its callers, checks and regression tests.
+    # Keep the original inventory, synthetic-v2 delta, and execution records intact.
     original = archived_files()
-    assert original.keys() <= entries.keys(), "missing historical package file"
-    changes = {k: v for k, v in entries.items() if original.get(k) != v}
+    v2_bytes = MANIFEST.read_bytes()
+    v2_manifest = json.loads(v2_bytes)
+    assert v2_manifest["format"] == "change-package-delta/v1"
+    assert v2_manifest["base_sha256"] == ARCHIVE_SHA256
+    baseline = {**original, **v2_manifest["files"]}
+    assert baseline.keys() <= entries.keys(), "missing historical package file"
+    changes = {k: v for k, v in entries.items() if baseline.get(k) != v}
     assert all(
-        k.startswith(("scripts/", "change_tests/", "src/estate_change/")) and k.endswith(".py")
+        k in WEB_REDESIGN_FILES
+        or k in REDESIGN_CHECKERS
+        or k == "README.md"
+        or k.startswith("docs/evidence/console-redesign/")
         for k in changes
-    ), "non-Python package drift"
+    ), "unauthorized package drift outside console redesign scope"
     manifest = dict(
-        format="change-package-delta/v1",
-        base_sha256=ARCHIVE_SHA256,
-        excluded_self=MANIFEST.relative_to(ROOT).as_posix(),
+        format="change-package-redesign-delta/v1",
+        base_sha256=sha(v2_bytes),
+        archive_sha256=ARCHIVE_SHA256,
+        excluded_self=REDESIGN_MANIFEST.relative_to(ROOT).as_posix(),
         files=changes,
     )
     if check:
-        assert json.loads(MANIFEST.read_bytes()) == manifest, "current package inventory mismatch"
+        assert json.loads(REDESIGN_MANIFEST.read_bytes()) == manifest, (
+            "current package inventory mismatch"
+        )
     else:
-        save(MANIFEST, manifest)
-    return len(entries) + 1
+        save(REDESIGN_MANIFEST, manifest)
+    return len(entries) + 2
 
 
 if __name__ == "__main__":
