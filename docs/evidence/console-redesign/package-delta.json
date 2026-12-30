@@ -7,6 +7,10 @@
       "bytes": 17193,
       "sha256": "87367ce51cef3662e7fd515f898536971cfa0560aab92ce36d4ee61b7224e1f4"
     },
+    "docs/evidence/change-assurance/README.md": {
+      "bytes": 5602,
+      "sha256": "a8b7eb51e2bc4db9d1668462111ce04ebed6d6f650d4333a092b72d798392693"
+    },
     "docs/evidence/console-redesign/README.md": {
       "bytes": 1940,
       "sha256": "4ee8619322069846f964dbf1d241f00ee18f5ff2b977cf389abb4dec9ee0573e"
@@ -52,8 +56,8 @@
       "sha256": "adaa2c6ceb346a79beac396002d2a8ae14233794f5057d993360629672e7029f"
     },
     "scripts/change_repository.py": {
-      "bytes": 6530,
-      "sha256": "72911baf01d1b21cba0043bc702228f331c5a56bd0eff12f79d4ce438edac148"
+      "bytes": 6589,
+      "sha256": "146c6a9fd0f049dcddc4f7aa99dcac78013bf02414b3815a4abc59594d8c4921"
     },
     "scripts/check_change.py": {
       "bytes": 3108,

@@ -27,15 +27,23 @@ The source fingerprints in the execution and browser records bind the actual imp
 | Original protection inventory | [preserved-original.json](preserved-original.json) |
 | Current public package inventory | [package-manifest.json](package-manifest.json) |
 
-## Captured console
+## Current console presentation
 
-![Retirement impact and dependency graph](run-03/browser/estate-desktop.png)
+![Modernized Enterprise Change Assurance Console — Retirement Impact & Dependency Graph](../console-redesign/after-estate-1440.png)
 
-![Replacement revision with explicit readiness blockers](run-03/browser/changes-desktop.png)
+![Modernized Change Review — Replacement Revision & Readiness Blockers](../console-redesign/after-changes-1440.png)
 
-![Collection provenance and source authority](run-03/browser/evidence-desktop.png)
+![Modernized Collection Provenance & Source Authority](../console-redesign/after-evidence-1440.png)
 
-Mobile captures: [retirement impact](run-03/browser/estate-mobile.png), [change review](run-03/browser/changes-mobile.png), [evidence](run-03/browser/evidence-mobile.png).
+*Current presentation captures of the modernized read-only console against verified synthetic fixture state ([full before/after gallery & provenance](../console-redesign/README.md)): [Accepted Scoped Reassignment](../console-redesign/after-changes-accepted-1440.png) · [Mobile 390px](../console-redesign/after-mobile-estate-390.png) · [Mobile 320px](../console-redesign/after-mobile-estate-320.png).*
+
+<details>
+<summary><strong>Historical acceptance captures (original UI, preserved byte-for-byte — run-03)</strong></summary>
+
+Original Chromium captures from `run-03` (`browser.json`, preserved unchanged):
+[Retirement impact desktop](run-03/browser/estate-desktop.png) · [Change review desktop](run-03/browser/changes-desktop.png) · [Evidence desktop](run-03/browser/evidence-desktop.png) · [Retirement impact mobile](run-03/browser/estate-mobile.png) · [Change review mobile](run-03/browser/changes-mobile.png) · [Evidence mobile](run-03/browser/evidence-mobile.png).
+
+</details>
 
 ## Failures deliberately preserved in the model
 
